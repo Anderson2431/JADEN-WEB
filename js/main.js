@@ -1,8 +1,9 @@
 // =====================================================
-// JADEN - main.js
+// JADEN STORE - main.js
 // =====================================================
 
 const WHATSAPP = "593969453652";
+const MAX_FOTOS = 120;   // límite de seguridad al contar fotos
 
 // ---------- DATOS (arreglo de objetos, como structs) ----------
 const productos = [
@@ -11,7 +12,6 @@ const productos = [
     nombre: "AirPods Pro 2",
     precio: 20,
     detalle: "Estuche incluido · Colores disponibles",
-    frames: 6,
     caracteristicas: [
       "Cancelación Activa de Ruido y Audio Adaptativo (chip H2).",
       "Resistencia al agua y al sudor IPX4.",
@@ -23,7 +23,6 @@ const productos = [
     nombre: "AirPods Pro 3",
     precio: 30,
     detalle: "Estuche incluido · Colores disponibles",
-    frames: 6,
     caracteristicas: [
       "Cancelación Activa de Ruido y sensor de frecuencia cardiaca.",
       "Resistencia superior al polvo y al agua IP57.",
@@ -35,7 +34,6 @@ const productos = [
     nombre: "AirPods 4.ª gen.",
     precio: 25,
     detalle: "Estuche incluido · Colores disponibles",
-    frames: 6,
     caracteristicas: [
       "Diseño abierto ergonómico con chip H2.",
       "Disponible en versión con Cancelación Activa de Ruido.",
@@ -47,7 +45,6 @@ const productos = [
     nombre: "Apple Watch Ultra 3",
     precio: 35,
     detalle: "Colores disponibles",
-    frames: 6,
     caracteristicas: [
       "Caja de titanio de 49 mm y pantalla de 3.000 nits.",
       "GPS de doble frecuencia y sensores deportivos avanzados.",
@@ -59,7 +56,6 @@ const productos = [
     nombre: "AirPods Max",
     precio: 33,
     detalle: "Colores disponibles",
-    frames: 6,
     caracteristicas: [
       "Sonido de alta fidelidad con Cancelación Activa de Ruido.",
       "Copas de aluminio anodizado y diadema de malla transpirable.",
@@ -71,7 +67,6 @@ const productos = [
     nombre: "Battery Pack (iPhone)",
     precio: 30,
     detalle: "Blanco y negro",
-    frames: 6,
     caracteristicas: [
       "Acoplamiento magnético directo sin cables.",
       "Diseño ultracompacto en acabado negro mate.",
@@ -80,22 +75,37 @@ const productos = [
   }
 ];
 
+// ---------- CONTAR FOTOS AUTOMÁTICAMENTE ----------
+// Devuelve una promesa: true si la imagen existe, false si da error
+function existeImagen(src) {
+  return new Promise((resolver) => {
+    const img = new Image();
+    img.onload = () => resolver(true);
+    img.onerror = () => resolver(false);
+    img.src = src;
+  });
+}
+
+// Prueba 1.png, 2.png, 3.png... hasta que una no exista
+async function contarFotos(id) {
+  let total = 0;
+  while (total < MAX_FOTOS) {
+    const hay = await existeImagen(`img/productos/${id}/${total + 1}.png`);
+    if (!hay) break;
+    total++;
+  }
+  return total;
+}
+
 // ---------- VISOR: arrastrar para girar ----------
-function activarVisor(visor) {
+function activarVisor(visor, total) {
   const img = visor.querySelector("img");
-  const total = Number(visor.dataset.frames);
   const id = visor.dataset.id;
 
   let frame = 0;
   let arrastrando = false;
   let xInicial = 0;
   let frameInicial = 0;
-
-  // Precarga las fotos para que no parpadee al girar
-  for (let i = 1; i <= total; i++) {
-    const pre = new Image();
-    pre.src = `img/productos/${id}/${i}.png`;
-  }
 
   visor.addEventListener("pointerdown", (e) => {
     arrastrando = true;
@@ -107,9 +117,9 @@ function activarVisor(visor) {
 
   visor.addEventListener("pointermove", (e) => {
     if (!arrastrando) return;
-    const pxPorFrame = visor.clientWidth / total;
+    const pxPorFrame = visor.clientWidth / total;   // arrastrar todo el ancho = una vuelta
     const pasos = Math.floor((e.clientX - xInicial) / pxPorFrame);
-    frame = (((frameInicial - pasos) % total) + total) % total;
+    frame = (((frameInicial - pasos) % total) + total) % total;  // módulo sin negativos
     img.src = `img/productos/${id}/${frame + 1}.png`;
   });
 
@@ -136,10 +146,10 @@ function crearTarjeta(p) {
     .join("");
 
   tarjeta.innerHTML = `
-    <div class="visor" data-id="${p.id}" data-frames="${p.frames}">
+    <div class="visor" data-id="${p.id}">
       <img src="img/productos/${p.id}/1.png" alt="${p.nombre}"
            draggable="false" onerror="this.onerror=null;this.src='img/logo.png'">
-      <span class="visor__pista">↔ Desliza para girar</span>
+      <span class="visor__pista" hidden>↔ Desliza para girar</span>
     </div>
     <h3>${p.nombre}</h3>
     <p class="precio">${textoPrecio}</p>
@@ -152,7 +162,15 @@ function crearTarjeta(p) {
        href="https://wa.me/${WHATSAPP}?text=${mensaje}">Pedir por WhatsApp</a>
   `;
 
-  activarVisor(tarjeta.querySelector(".visor"));
+  // Cuenta las fotos de esa carpeta y activa el giro solo si hay 2 o más
+  const visor = tarjeta.querySelector(".visor");
+  contarFotos(p.id).then((total) => {
+    if (total >= 2) {
+      visor.querySelector(".visor__pista").hidden = false;
+      activarVisor(visor, total);
+    }
+  });
+
   return tarjeta;
 }
 
