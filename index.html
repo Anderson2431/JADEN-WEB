@@ -6,6 +6,7 @@
   <title>JADEN STORE | Innovación en tus manos</title>
   <meta name="description" content="Productos Apple y accesorios tecnológicos. AirPods, Apple Watch y más. Envíos a todo el país.">
   <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,7 +20,7 @@
     <nav>
       <a href="#categorias">Categorías</a>
       <a href="#catalogo">Catálogo</a>
-      <a href="#confianza">Confianza</a>
+      <a href="#nosotros">Nosotros</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </header>
@@ -48,27 +49,85 @@
       <div id="lista-productos"></div>
     </section>
 
-    <!-- CONFIANZA -->
-    <section id="confianza">
-      <h2>¿Por qué JADEN?</h2>
-      <div class="confianza">
-        <div>Compra Segura</div>
-        <div>Envíos a Todo el País</div>
-        <div>Productos Apple</div>
+    <!-- QUÉ ES JADEN -->
+    <section id="nosotros">
+      <h2>¿Qué es JADEN?</h2>
+      <p class="texto">
+        JADEN nació de la iniciativa de un grupo de jóvenes apasionados por la tecnología,
+        con el propósito de ofrecer productos que combinan calidad, innovación y buen diseño.
+        Nuestro compromiso es brindarte una experiencia de compra sencilla y confiable,
+        acercando lo mejor de la tecnología a tu día a día.
+      </p>
+      <div class="datos">
+        <div>
+          <i class="fa-solid fa-location-dot"></i>
+          <strong>Riobamba · Quito</strong>
+          <span>Atención directa</span>
+        </div>
+        <div>
+          <i class="fa-solid fa-truck-fast"></i>
+          <strong>Todo el país</strong>
+          <span>Envíos</span>
+        </div>
+        <div>
+          <i class="fa-solid fa-microchip"></i>
+          <strong>AirPods · Watch · Accesorios</strong>
+          <span>Lo que ofrecemos</span>
+        </div>
       </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section id="contacto">
-      <h2>Contáctanos</h2>
-      <a href="#" class="btn" id="btn-whatsapp">Escribir por WhatsApp</a>
-      <p>Riobamba · Quito · Envíos a todo el país</p>
     </section>
 
   </main>
 
-  <footer>
-    <p>© 2026 JADEN STORE. Productos Apple &amp; Accesorios Tecnológicos.</p>
+  <!-- FOOTER / CONTACTO -->
+  <footer class="footer" id="contacto">
+    <div class="footer__grid">
+
+      <div class="footer__marca">
+        <a href="#inicio" class="footer__logo">
+          <img src="img/logo.png" alt="Logo JADEN">
+          <span>JADEN STORE</span>
+        </a>
+        <p>Productos Apple y accesorios tecnológicos. Innovación en tus manos.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Catálogo</h4>
+        <ul>
+          <li><a href="#catalogo">AirPods</a></li>
+          <li><a href="#catalogo">Apple Watch</a></li>
+          <li><a href="#catalogo">Productos Apple</a></li>
+          <li><a href="#catalogo">Accesorios</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Compra</h4>
+        <ul>
+          <li>Compra Segura</li>
+          <li>Envíos a todo el país</li>
+          <li>Riobamba · Quito</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Síguenos</h4>
+        <div class="footer__redes">
+          <a href="https://www.tiktok.com/@imp_jaden01" target="_blank" rel="noopener" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61596560470283&mibextid=wwXIfr&rdid=Kmy6ZbRBJZKQqbYB&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F19DiAMfRu8%2F%3Fmibextid%3DwwXIfr#" target="_blank" rel="noopener" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com/jaden.store4" target="_blank" rel="noopener" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="footer__copy">© 2026 JADEN STORE. Todos los derechos reservados.</p>
   </footer>
 
   <script src="js/main.js"></script>

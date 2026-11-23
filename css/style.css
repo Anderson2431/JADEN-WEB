@@ -38,7 +38,7 @@ section {
   max-width: 1100px;
   margin: 0 auto;
   text-align: center;
-  scroll-margin-top: var(--alto-navbar); /* el navbar fijo no tapa los títulos */
+  scroll-margin-top: var(--alto-navbar);
 }
 
 h2 {
@@ -65,14 +65,14 @@ h2 {
 
 .navbar__brand {
   display: flex;
-  align-items: center;          /* alinea logo y texto verticalmente */
+  align-items: center;
   gap: 14px;
   text-decoration: none;
   color: var(--blanco);
 }
 
 .navbar__logo {
-  height: 44px;
+  height: 38px;
   width: auto;
   display: block;
 }
@@ -100,11 +100,11 @@ h2 {
 
 /* ---------- HERO: banner a ancho completo ---------- */
 .hero {
-  position: relative;           /* para ubicar el botón encima del banner */
-  max-width: none;              /* sin límite: ocupa el 100% del ancho */
+  position: relative;
+  max-width: none;
   margin: 0;
-  padding: 0;                   /* sin márgenes a izquierda ni derecha */
-  line-height: 0;               /* quita el hueco bajo la imagen */
+  padding: 0;
+  line-height: 0;
 }
 
 .hero__banner {
@@ -113,7 +113,6 @@ h2 {
   height: auto;
 }
 
-/* Botón dentro del banner, entre el lema y los iconos */
 .btn--hero {
   position: absolute;
   left: 50%;
@@ -126,7 +125,7 @@ h2 {
 }
 
 .btn--hero:hover {
-  transform: translateX(-50%);  /* mantiene el centrado al pasar el mouse */
+  transform: translateX(-50%);
 }
 
 /* ---------- BOTÓN ---------- */
@@ -146,16 +145,14 @@ h2 {
   color: var(--negro);
 }
 
-/* ---------- CATEGORÍAS Y CONFIANZA ---------- */
-.categorias,
-.confianza {
+/* ---------- CATEGORÍAS ---------- */
+.categorias {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
 
-.categoria,
-.confianza div {
+.categoria {
   padding: 40px 20px;
   background: var(--carbon);
   border: 1px solid var(--borde);
@@ -163,8 +160,7 @@ h2 {
   transition: border-color 0.3s, transform 0.3s;
 }
 
-.categoria:hover,
-.confianza div:hover {
+.categoria:hover {
   border-color: var(--blanco);
   transform: translateY(-4px);
 }
@@ -275,28 +271,160 @@ h2 {
   margin-bottom: 10px;
 }
 
-/* ---------- CONTACTO Y FOOTER ---------- */
-#contacto p {
-  margin-top: 24px;
-  color: var(--gris);
+/* ---------- TEXTO Y DATOS (Nosotros) ---------- */
+.texto {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  color: #cfcfcf;
+  font-size: 1rem;
 }
 
-footer {
-  padding: 32px 24px;
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.datos div {
+  padding: 28px 20px;
+  border: 1px solid var(--borde);
+  background: var(--carbon);
+}
+
+.datos i {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 2rem;
+  color: var(--blanco);
+}
+
+.datos strong {
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.datos span {
+  color: var(--gris);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---------- FOOTER / CONTACTO ---------- */
+.footer {
+  scroll-margin-top: var(--alto-navbar);
+  padding: 64px 24px 24px;
+  background: var(--carbon);
+  border-top: 1px solid var(--borde);
+}
+
+.footer__grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  text-align: left;
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  text-decoration: none;
+  color: var(--blanco);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  font-size: 1rem;
+}
+
+.footer__logo img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.footer__marca p {
+  max-width: 300px;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.footer__col h4 {
+  margin-bottom: 16px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.footer__col ul {
+  list-style: none;
+}
+
+.footer__col li {
+  margin-bottom: 10px;
+  color: var(--gris);
+  font-size: 0.88rem;
+}
+
+.footer__col a {
+  color: var(--gris);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer__col a:hover {
+  color: var(--blanco);
+}
+
+/* Redes sociales bajo "Síguenos" (van después de .footer__col a para no ser pisadas) */
+.footer__redes {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__redes a {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--blanco);
+  border-radius: 50%;
+  color: var(--blanco);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.footer__redes a:hover {
+  background: var(--blanco);
+  color: var(--negro);
+  transform: translateY(-3px);
+}
+
+.footer__copy {
+  max-width: 1100px;
+  margin: 48px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
   text-align: center;
   color: var(--gris);
   font-size: 0.8rem;
-  border-top: 1px solid var(--borde);
 }
 
 /* ---------- CELULAR ---------- */
 @media (max-width: 700px) {
-  .navbar nav {
-    display: none; /* luego haremos menú móvil */
-  }
-
   .navbar {
     padding: 0 16px;
+  }
+
+  .navbar nav {
+    display: none; /* luego haremos menú móvil */
   }
 
   .navbar__nombre {
@@ -322,5 +450,13 @@ footer {
 
   section {
     padding: 56px 16px;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__marca {
+    grid-column: 1 / -1;
   }
 }
