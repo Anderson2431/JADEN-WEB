@@ -263,3 +263,14 @@ footer {
     padding: 56px 16px;
   }
 }
+
+/* ---------- PORTADA DE FONDO (transparente) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;                      /* cubre toda la pantalla */
+  background: url('../img/portada.png') center / cover no-repeat;
+  opacity: 0.15;                 /* transparencia: 0 = invisible, 1 = total */
+  z-index: -1;                   /* queda detrás de todo el contenido */
+  pointer-events: none;          /* no estorba los clics ni el arrastre */
+}
