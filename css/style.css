@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
 
 /* =====================================================
-   JADEN - style.css
+   JADEN STORE - style.css
    ===================================================== */
 
 /* ---------- VARIABLES (como constantes) ---------- */
@@ -11,6 +11,7 @@
   --borde: #222222;
   --blanco: #ffffff;
   --gris: #9a9a9a;
+  --alto-navbar: 68px;
 }
 
 /* ---------- BASE ---------- */
@@ -37,6 +38,7 @@ section {
   max-width: 1100px;
   margin: 0 auto;
   text-align: center;
+  scroll-margin-top: var(--alto-navbar); /* el navbar fijo no tapa los títulos */
 }
 
 h2 {
@@ -51,17 +53,36 @@ h2 {
   position: sticky;
   top: 0;
   z-index: 10;
+  height: var(--alto-navbar);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 24px;
+  padding: 0 24px;
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--borde);
 }
 
+.navbar__brand {
+  display: flex;
+  align-items: center;          /* alinea logo y texto verticalmente */
+  gap: 14px;
+  text-decoration: none;
+  color: var(--blanco);
+}
+
 .navbar__logo {
   height: 44px;
+  width: auto;
+  display: block;
+}
+
+.navbar__nombre {
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .navbar nav a {
@@ -77,20 +98,35 @@ h2 {
   color: var(--blanco);
 }
 
-/* ---------- HERO (banner) ---------- */
+/* ---------- HERO: banner a ancho completo ---------- */
 .hero {
-  max-width: none;
-  padding: 40px 0 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  position: relative;           /* para ubicar el botón encima del banner */
+  max-width: none;              /* sin límite: ocupa el 100% del ancho */
+  margin: 0;
+  padding: 0;                   /* sin márgenes a izquierda ni derecha */
+  line-height: 0;               /* quita el hueco bajo la imagen */
 }
 
 .hero__banner {
+  display: block;
   width: 100%;
-  max-width: 1400px;
   height: auto;
-  margin-bottom: 32px;
+}
+
+/* Botón dentro del banner, entre el lema y los iconos */
+.btn--hero {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  transform: translateX(-50%);
+  line-height: 1.6;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+}
+
+.btn--hero:hover {
+  transform: translateX(-50%);  /* mantiene el centrado al pasar el mouse */
 }
 
 /* ---------- BOTÓN ---------- */
@@ -254,9 +290,34 @@ footer {
 }
 
 /* ---------- CELULAR ---------- */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .navbar nav {
     display: none; /* luego haremos menú móvil */
+  }
+
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar__nombre {
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* En celular el banner es pequeño: el botón pasa debajo de la imagen */
+  .hero {
+    padding-bottom: 32px;
+    text-align: center;
+  }
+
+  .btn--hero {
+    position: static;
+    transform: none;
+    margin-top: 24px;
+  }
+
+  .btn--hero:hover {
+    transform: none;
   }
 
   section {
