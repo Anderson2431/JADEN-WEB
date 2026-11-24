@@ -116,7 +116,7 @@ h2 {
 .btn--hero {
   position: absolute;
   left: 50%;
-  top: 66%;
+  bottom: 3%;                   /* más abajo: baja el valor; más arriba: súbelo */
   transform: translateX(-50%);
   line-height: 1.6;
   background: rgba(0, 0, 0, 0.55);
@@ -126,6 +126,25 @@ h2 {
 
 .btn--hero:hover {
   transform: translateX(-50%);
+}
+
+/* En pantallas medianas el banner se achica y el botón taparía los iconos,
+   así que pasa debajo de la imagen */
+@media (max-width: 1000px) {
+  .hero {
+    padding-bottom: 32px;
+    text-align: center;
+  }
+
+  .btn--hero {
+    position: static;
+    transform: none;
+    margin-top: 24px;
+  }
+
+  .btn--hero:hover {
+    transform: none;
+  }
 }
 
 /* ---------- BOTÓN ---------- */
@@ -291,20 +310,6 @@ h2 {
   background: rgba(0, 0, 0, 0.55);
   font-size: 0.7rem;
   letter-spacing: 0.1em;
-}
-
-.visor__pista {
-  position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 2px 12px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.55);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: #cfcfcf;
-  white-space: nowrap;
 }
 
 /* ---------- CARACTERÍSTICAS ---------- */
@@ -497,22 +502,6 @@ h2 {
   .navbar__nombre {
     font-size: 0.9rem;
     letter-spacing: 0.2em;
-  }
-
-  /* En celular el banner es pequeño: el botón pasa debajo de la imagen */
-  .hero {
-    padding-bottom: 32px;
-    text-align: center;
-  }
-
-  .btn--hero {
-    position: static;
-    transform: none;
-    margin-top: 24px;
-  }
-
-  .btn--hero:hover {
-    transform: none;
   }
 
   section {

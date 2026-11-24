@@ -116,7 +116,7 @@ function activarVisor(visor, total) {
     contador.textContent = `${frame + 1} / ${total}`;
   }
 
-  // Muestra los controles ocultos (flechas, contador, pista)
+  // Muestra los controles ocultos (flechas y contador)
   visor.querySelectorAll("[hidden]").forEach((el) => (el.hidden = false));
   mostrar(0);
 
@@ -203,7 +203,6 @@ function crearTarjeta(p) {
         <i class="fa-solid fa-chevron-right"></i>
       </button>
       <span class="visor__contador" hidden></span>
-      <span class="visor__pista" hidden>↔ Desliza para girar</span>
     </div>
     <h3>${p.nombre}</h3>
     <p class="precio">${textoPrecio}</p>
