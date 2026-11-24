@@ -97,17 +97,65 @@ async function contarFotos(id) {
   return total;
 }
 
-// ---------- VISOR: arrastrar para girar ----------
+// ---------- VISOR: carrusel (flechas + arrastrar + hover automático) ----------
 function activarVisor(visor, total) {
   const img = visor.querySelector("img");
+  const contador = visor.querySelector(".visor__contador");
   const id = visor.dataset.id;
 
   let frame = 0;
   let arrastrando = false;
   let xInicial = 0;
   let frameInicial = 0;
+  let temporizador = null;
 
+  // Muestra la foto número n (con vuelta al inicio/final)
+  function mostrar(n) {
+    frame = ((n % total) + total) % total;   // módulo que nunca da negativo
+    img.src = `img/productos/${id}/${frame + 1}.png`;
+    contador.textContent = `${frame + 1} / ${total}`;
+  }
+
+  // Muestra los controles ocultos (flechas, contador, pista)
+  visor.querySelectorAll("[hidden]").forEach((el) => (el.hidden = false));
+  mostrar(0);
+
+  // --- Botones anterior / siguiente ---
+  visor.querySelector(".visor__btn--prev").addEventListener("click", () => {
+    detenerAuto();
+    mostrar(frame - 1);
+  });
+  visor.querySelector(".visor__btn--next").addEventListener("click", () => {
+    detenerAuto();
+    mostrar(frame + 1);
+  });
+
+  // --- Carrusel automático al pasar el mouse (solo PC) ---
+  const velocidad = total >= 12 ? 120 : 900;   // muchas fotos = giro rápido
+
+  function iniciarAuto() {
+    detenerAuto();
+    temporizador = setInterval(() => mostrar(frame + 1), velocidad);
+  }
+
+  function detenerAuto() {
+    clearInterval(temporizador);
+    temporizador = null;
+  }
+
+  visor.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "mouse" && !arrastrando) iniciarAuto();
+  });
+
+  visor.addEventListener("pointerleave", (e) => {
+    detenerAuto();
+    if (e.pointerType === "mouse") mostrar(0);   // vuelve a la foto principal
+  });
+
+  // --- Arrastrar con mouse o dedo ---
   visor.addEventListener("pointerdown", (e) => {
+    if (e.target.closest(".visor__btn")) return;   // los botones no inician arrastre
+    detenerAuto();
     arrastrando = true;
     xInicial = e.clientX;
     frameInicial = frame;
@@ -119,8 +167,7 @@ function activarVisor(visor, total) {
     if (!arrastrando) return;
     const pxPorFrame = visor.clientWidth / total;   // arrastrar todo el ancho = una vuelta
     const pasos = Math.floor((e.clientX - xInicial) / pxPorFrame);
-    frame = (((frameInicial - pasos) % total) + total) % total;  // módulo sin negativos
-    img.src = `img/productos/${id}/${frame + 1}.png`;
+    mostrar(frameInicial - pasos);
   });
 
   const soltar = () => {
@@ -147,8 +194,15 @@ function crearTarjeta(p) {
 
   tarjeta.innerHTML = `
     <div class="visor" data-id="${p.id}">
-      <img src="img/productos/${p.id}/1.png" alt="${p.nombre}"
-           draggable="false" onerror="this.onerror=null;this.src='img/logo.png'">
+      <img src="img/productos/${p.id}/1.png" alt="${p.nombre}" draggable="false"
+           onerror="this.onerror=null;this.src='img/logo.png';this.classList.add('sin-foto')">
+      <button class="visor__btn visor__btn--prev" aria-label="Foto anterior" hidden>
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button class="visor__btn visor__btn--next" aria-label="Foto siguiente" hidden>
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <span class="visor__contador" hidden></span>
       <span class="visor__pista" hidden>↔ Desliza para girar</span>
     </div>
     <h3>${p.nombre}</h3>
@@ -162,13 +216,10 @@ function crearTarjeta(p) {
        href="https://wa.me/${WHATSAPP}?text=${mensaje}">Pedir por WhatsApp</a>
   `;
 
-  // Cuenta las fotos de esa carpeta y activa el giro solo si hay 2 o más
+  // Cuenta las fotos de esa carpeta y activa el carrusel solo si hay 2 o más
   const visor = tarjeta.querySelector(".visor");
   contarFotos(p.id).then((total) => {
-    if (total >= 2) {
-      visor.querySelector(".visor__pista").hidden = false;
-      activarVisor(visor, total);
-    }
+    if (total >= 2) activarVisor(visor, total);
   });
 
   return tarjeta;
@@ -177,7 +228,3 @@ function crearTarjeta(p) {
 // ---------- ARRANQUE (el "main") ----------
 const lista = document.getElementById("lista-productos");
 productos.forEach((p) => lista.appendChild(crearTarjeta(p)));
-
-const btnWhatsapp = document.getElementById("btn-whatsapp");
-btnWhatsapp.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola JADEN, quiero información")}`;
-btnWhatsapp.target = "_blank";
