@@ -19,38 +19,138 @@
   <header class="navbar">
     <a href="#inicio" class="navbar__brand">
       <img src="img/logo.png" alt="Logo JADEN" class="navbar__logo">
+      <span class="navbar__linea"></span>
       <span class="navbar__nombre">JADEN STORE</span>
     </a>
-    <nav>
+
+    <nav class="navbar__menu" id="menu">
+      <a href="#inicio" class="activo">Inicio</a>
       <a href="#categorias">Categorías</a>
-      <a href="#catalogo">Catálogo</a>
+      <a href="#catalogo">Productos</a>
       <a href="#nosotros">Nosotros</a>
-      <a href="#contacto">Contacto</a>
     </nav>
+
+    <div class="navbar__acciones">
+      <!-- Lupa: abre el buscador -->
+      <button class="navbar__icono" id="btn-buscar" aria-label="Buscar productos" aria-expanded="false">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+
+      <!-- Menú: solo se ve en celular -->
+      <button class="navbar__icono navbar__toggle" id="btn-menu" aria-label="Abrir menú" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Panel del buscador -->
+    <div class="buscador" id="buscador" hidden>
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="campo-buscar" placeholder="Buscar: AirPods, Watch, negro..."
+             autocomplete="off" aria-label="Buscar productos">
+      <button id="btn-limpiar" aria-label="Borrar búsqueda" hidden>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
   </header>
 
   <main>
 
-    <!-- HERO: banner a ancho completo con botón dentro -->
+    <!-- HERO -->
     <section class="hero" id="inicio">
-      <img src="img/banner.png" alt="JADEN - Innovación en tus manos" class="hero__banner">
-      <a href="#catalogo" class="btn btn--hero">Mostrar catálogo</a>
+      <div class="hero__interior">
+
+        <div class="hero__texto">
+          <p class="hero__eyebrow">APPLE ECOSYSTEM</p>
+          <h1>Innovación <span>sin límites</span></h1>
+          <p class="hero__sub">Diseño, potencia y conectividad en un solo lugar.</p>
+
+          <a href="#catalogo" class="hero__btn">
+            Mostrar catálogo
+            <span class="hero__flecha"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+
+          <div class="hero__indicadores">
+            <button class="activo" data-slide="0" aria-label="Producto 1">01</button>
+            <span class="hero__trazo"></span>
+            <button data-slide="1" aria-label="Producto 2">02</button>
+            <span class="hero__trazo"></span>
+            <button data-slide="2" aria-label="Producto 3">03</button>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="slide activo">
+            <img src="img/productos/airpods-pro-3/1.png" alt="AirPods Pro 3"
+                 onerror="this.onerror=null;this.src='img/logo.png';this.classList.add('sin-foto')">
+            <figcaption>AirPods Pro 3</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/productos/apple-watch-ultra-3/1.png" alt="Apple Watch Ultra 3"
+                 onerror="this.onerror=null;this.src='img/logo.png';this.classList.add('sin-foto')">
+            <figcaption>Apple Watch Ultra 3</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="img/productos/airpods-max/1.png" alt="AirPods Max"
+                 onerror="this.onerror=null;this.src='img/logo.png';this.classList.add('sin-foto')">
+            <figcaption>AirPods Max</figcaption>
+          </figure>
+        </div>
+
+      </div>
     </section>
 
     <!-- CATEGORÍAS -->
     <section id="categorias">
-      <h2>Categorías</h2>
-      <div class="categorias">
-        <article class="categoria">AirPods</article>
-        <article class="categoria">Apple Watch</article>
-        <article class="categoria">Productos Apple</article>
+      <div class="panel-cat">
+        <h2>Categorías</h2>
+        <span class="panel-cat__linea"></span>
+
+        <div class="cat-lista">
+          <button class="cat activo" data-filtro="todos">
+            <span class="cat__icono"><i class="fa-solid fa-table-cells-large"></i></span>
+            <span class="cat__nombre">Todos</span>
+          </button>
+
+          <button class="cat" data-filtro="airpods">
+            <span class="cat__icono">
+              <img src="img/productos/airpods-pro-3/1.png" alt=""
+                   onerror="this.onerror=null;this.src='img/logo.png'">
+            </span>
+            <span class="cat__nombre">AirPods</span>
+          </button>
+
+          <button class="cat" data-filtro="airpods-max">
+            <span class="cat__icono">
+              <img src="img/productos/airpods-max/1.png" alt=""
+                   onerror="this.onerror=null;this.src='img/logo.png'">
+            </span>
+            <span class="cat__nombre">AirPods Max</span>
+          </button>
+
+          <button class="cat" data-filtro="apple-watch">
+            <span class="cat__icono">
+              <img src="img/productos/apple-watch-ultra-3/1.png" alt=""
+                   onerror="this.onerror=null;this.src='img/logo.png'">
+            </span>
+            <span class="cat__nombre">Apple Watch</span>
+          </button>
+
+          <button class="cat" data-filtro="accesorios">
+            <span class="cat__icono">
+              <img src="img/productos/battery-pack/1.png" alt=""
+                   onerror="this.onerror=null;this.src='img/logo.png'">
+            </span>
+            <span class="cat__nombre">Battery Pack</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- CATÁLOGO (lo llena JavaScript desde main.js) -->
+    <!-- PRODUCTOS (lo llena JavaScript desde main.js) -->
     <section id="catalogo">
-      <h2>Catálogo</h2>
+      <h2>Productos</h2>
       <div id="lista-productos"></div>
+      <p class="sin-resultados" id="sin-resultados" hidden></p>
     </section>
 
     <!-- QUÉ ES JADEN -->
@@ -83,55 +183,27 @@
 
   </main>
 
-  <!-- FOOTER / CONTACTO -->
+  <!-- FOOTER -->
   <footer class="footer" id="contacto">
-    <div class="footer__grid">
+    <div class="footer__pill">
+      <img src="img/logo.png" alt="Logo JADEN" class="footer__logo">
+      <span class="footer__linea"></span>
+      <p>Innovación. Diseño. Conectividad.</p>
 
-      <div class="footer__marca">
-        <a href="#inicio" class="footer__logo">
-          <img src="img/logo.png" alt="Logo JADEN">
-          <span>JADEN STORE</span>
+      <div class="footer__redes">
+        <a href="https://www.instagram.com/jaden.store4" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
         </a>
-        <p>Productos Apple y accesorios tecnológicos. Innovación en tus manos.</p>
+        <a href="https://www.tiktok.com/@imp_jaden01" target="_blank" rel="noopener" aria-label="TikTok">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <a href="https://linktr.ee/jaden.store4" target="_blank" rel="noopener" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
       </div>
-
-      <div class="footer__col">
-        <h4>Catálogo</h4>
-        <ul>
-          <li><a href="#catalogo">AirPods</a></li>
-          <li><a href="#catalogo">Apple Watch</a></li>
-          <li><a href="#catalogo">Productos Apple</a></li>
-          <li><a href="#catalogo">Accesorios</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Compra</h4>
-        <ul>
-          <li>Compra Segura</li>
-          <li>Envíos a todo el país</li>
-          <li>Riobamba · Quito</li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Síguenos</h4>
-        <div class="footer__redes">
-          <a href="https://www.tiktok.com/@imp_jaden01" target="_blank" rel="noopener" aria-label="TikTok">
-            <i class="fa-brands fa-tiktok"></i>
-          </a>
-          <a href="https://linktr.ee/jaden.store4" target="_blank" rel="noopener" aria-label="Facebook">
-            <i class="fa-brands fa-facebook-f"></i>
-          </a>
-          <a href="https://www.instagram.com/jaden.store4" target="_blank" rel="noopener" aria-label="Instagram">
-            <i class="fa-brands fa-instagram"></i>
-          </a>
-        </div>
-      </div>
-
     </div>
 
-    <p class="footer__copy">© 2026 JADEN STORE. Todos los derechos reservados.</p>
+    <p class="footer__copy">© 2026 JADEN STORE · Riobamba · Quito · Envíos a todo el país</p>
   </footer>
 
   <script src="js/main.js"></script>
