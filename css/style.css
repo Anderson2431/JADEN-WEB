@@ -226,52 +226,72 @@ h2 {
 }
 
 /* ---------- HERO ---------- */
+/* La imagen es img/hero.png. Si no existe, se ve el fondo azul de respaldo con arcos. */
 .hero {
   position: relative;
   max-width: none;
   margin: 0;
-  padding: 70px 24px 90px;
+  padding: 0;
   overflow: hidden;
   text-align: left;
+  min-height: clamp(580px, 58vw, 780px);
+  display: flex;
+  align-items: center;
+  background:
+    url('../img/hero.png') center right / cover no-repeat,
+    radial-gradient(900px 500px at 75% 30%, rgba(40, 110, 255, 0.35), transparent 65%),
+    var(--fondo);
 }
 
-/* Arcos luminosos azules del fondo */
 .hero::before,
 .hero::after {
   content: "";
   position: absolute;
-  border-radius: 50%;
   pointer-events: none;
 }
 
-.hero::before {
+/* Arcos luminosos de respaldo (solo cuando NO hay hero.png) */
+.hero:not(.hero--con-imagen)::before {
   width: 170vw;
   height: 170vw;
   left: -35vw;
   top: 46%;
+  border-radius: 50%;
   border: 3px solid rgba(100, 175, 255, 0.75);
   box-shadow: 0 0 60px 6px rgba(40, 120, 255, 0.55),
               inset 0 0 140px rgba(40, 120, 255, 0.25);
 }
 
-.hero::after {
+.hero:not(.hero--con-imagen)::after {
   width: 140vw;
   height: 140vw;
   left: 5vw;
   top: 62%;
+  border-radius: 50%;
   border: 2px solid rgba(80, 150, 255, 0.4);
   box-shadow: 0 0 40px rgba(40, 120, 255, 0.35);
 }
 
+/* Cuando SÍ hay imagen: fundido arriba, sombra a la izquierda y fundido abajo */
+.hero--con-imagen::after {
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--fondo) 0%, rgba(3, 8, 20, 0.55) 10%, transparent 28%),
+    linear-gradient(90deg, rgba(3, 8, 20, 0.88) 0%, rgba(3, 8, 20, 0.5) 38%, transparent 68%),
+    linear-gradient(180deg, transparent 72%, var(--fondo) 100%);
+}
+
 .hero__interior {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 48px;
-  align-items: center;
+  padding: 80px 24px;
+}
+
+.hero__texto {
+  max-width: 520px;
 }
 
 .hero__eyebrow {
@@ -346,80 +366,6 @@ h2 {
   color: var(--blanco);
 }
 
-.hero__indicadores {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 52px;
-}
-
-.hero__indicadores button {
-  border: 0;
-  background: none;
-  color: var(--gris);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.3s;
-}
-
-.hero__indicadores button.activo {
-  color: var(--blanco);
-}
-
-.hero__trazo {
-  width: 36px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.4);
-}
-
-/* Carrusel de productos del hero */
-.hero__visual {
-  position: relative;
-  aspect-ratio: 4 / 3;
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.8s;
-  border-radius: 28px;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(120, 180, 255, 0.35),
-              0 20px 80px rgba(30, 100, 255, 0.45);
-}
-
-.slide.activo {
-  opacity: 1;
-}
-
-.slide img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.slide img.sin-foto {
-  object-fit: contain;
-  padding: 18%;
-  background: #0a1430;
-}
-
-.slide figcaption {
-  position: absolute;
-  left: 18px;
-  bottom: 18px;
-  padding: 6px 18px;
-  border-radius: 999px;
-  background: rgba(3, 8, 20, 0.65);
-  backdrop-filter: blur(6px);
-  border: 1px solid var(--borde);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
 /* ---------- BOTONES ---------- */
 .btn {
   display: inline-block;
@@ -440,7 +386,7 @@ h2 {
   box-shadow: 0 0 24px rgba(120, 180, 255, 0.6);
 }
 
-/* ---------- CATEGORÍAS ---------- */
+/* ---------- CATEGORÍAS (iconos de tecnología) ---------- */
 .panel-cat {
   display: flex;
   align-items: center;
@@ -469,54 +415,102 @@ h2 {
   flex: 1;
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 0;
 }
 
 .cat {
+  position: relative;
   flex: 1;
-  min-width: 120px;
+  min-width: 110px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 12px;
-  border: 1px solid var(--borde);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.04);
+  gap: 10px;
+  padding: 12px 14px 16px;
+  border: 0;
+  background: none;
   color: var(--blanco);
   font: inherit;
   font-weight: 400;
   cursor: pointer;
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
 }
 
-.cat:hover {
-  transform: translateY(-3px);
-  border-color: var(--azul-claro);
+/* Línea fina entre categorías */
+.cat + .cat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.14);
 }
 
-.cat.activo {
-  border-color: var(--azul);
-  box-shadow: 0 0 18px rgba(47, 123, 255, 0.6), inset 0 0 10px rgba(47, 123, 255, 0.3);
+/* Subrayado luminoso (hover y activo) */
+.cat::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--azul);
+  box-shadow: 0 0 12px var(--azul);
+  transform: scaleX(0);
+  transition: transform 0.35s;
 }
 
-.cat__icono {
-  width: 68px;
-  height: 68px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 16px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
-  font-size: 1.8rem;
+.cat:hover::after,
+.cat.activo::after {
+  transform: scaleX(1);
 }
 
-.cat__icono img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.cat svg {
+  width: 58px;
+  height: 58px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(80, 150, 255, 0.7));
+  transition: transform 0.35s, color 0.3s;
+}
+
+/* Los iconos se "dibujan" solos al cargar */
+.cat svg path,
+.cat svg rect {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: dibujar 1.3s ease forwards;
+}
+
+.cat:nth-child(1) svg * { animation-delay: 0.1s; }
+.cat:nth-child(2) svg * { animation-delay: 0.3s; }
+.cat:nth-child(3) svg * { animation-delay: 0.5s; }
+.cat:nth-child(4) svg * { animation-delay: 0.7s; }
+.cat:nth-child(5) svg * { animation-delay: 0.9s; }
+
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+
+.cat:hover svg {
+  transform: translateY(-5px) scale(1.1);
+  color: var(--azul-claro);
+}
+
+/* El icono activo late con un brillo azul */
+.cat.activo svg {
+  color: var(--azul-claro);
+  animation: pulso 2.4s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(80, 150, 255, 0.7)); }
+  50%      { filter: drop-shadow(0 0 18px rgba(110, 180, 255, 1)); }
 }
 
 .cat__nombre {
@@ -869,17 +863,20 @@ h2 {
     text-align: center;
   }
 
+  /* En pantallas chicas el texto queda sobre la imagen, con más sombra */
   .hero {
-    padding: 40px 20px 70px;
+    min-height: 620px;
+    background-position: 72% center, center, center;
+  }
+
+  .hero--con-imagen::after {
+    background:
+      linear-gradient(180deg, var(--fondo) 0%, transparent 22%),
+      linear-gradient(180deg, rgba(3, 8, 20, 0.88) 0%, rgba(3, 8, 20, 0.55) 55%, var(--fondo) 100%);
   }
 
   .hero__interior {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
-  .hero__indicadores {
-    margin-top: 36px;
+    padding: 56px 20px;
   }
 
   .panel-cat {
@@ -909,7 +906,7 @@ h2 {
   }
 
   .cat {
-    min-width: 100px;
+    min-width: 96px;
   }
 
   .footer__pill {

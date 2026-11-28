@@ -144,6 +144,11 @@ async function contarFotos(id) {
   return total;
 }
 
+// ---------- HERO: si existe img/hero.png, se activa el diseño con imagen ----------
+existeImagen("img/hero.png").then((hay) => {
+  if (hay) document.getElementById("inicio").classList.add("hero--con-imagen");
+});
+
 // ---------- VISOR: carrusel (flechas + arrastrar + hover automático) ----------
 function activarVisor(visor, total) {
   const img = visor.querySelector("img");
@@ -423,31 +428,6 @@ btnLimpiar.addEventListener("click", () => {
   aplicarFiltros();
   campo.focus();
 });
-
-// ---------- HERO: carrusel de 3 productos (01 - 02 - 03) ----------
-const slides = document.querySelectorAll(".hero__visual .slide");
-const indicadores = document.querySelectorAll(".hero__indicadores button");
-let slideActual = 0;
-let temporizadorHero = null;
-
-function irASlide(n) {
-  slideActual = (n + slides.length) % slides.length;
-  slides.forEach((s, i) => s.classList.toggle("activo", i === slideActual));
-  indicadores.forEach((b, i) => b.classList.toggle("activo", i === slideActual));
-}
-
-function iniciarHero() {
-  clearInterval(temporizadorHero);
-  temporizadorHero = setInterval(() => irASlide(slideActual + 1), 5000);
-}
-
-indicadores.forEach((b) => {
-  b.addEventListener("click", () => {
-    irASlide(Number(b.dataset.slide));
-    iniciarHero();
-  });
-});
-iniciarHero();
 
 // ---------- MENÚ DE CELULAR ----------
 const menu = document.getElementById("menu");
