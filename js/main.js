@@ -54,6 +54,24 @@ const productos = [
     ]
   },
   {
+    id: "apple-watch-serie-11",
+    nombre: "Apple Watch Serie 11",
+    categoria: "apple-watch",
+    palabras: "reloj smartwatch",
+    precio: 40,
+    detalle: "",
+    colores: [
+      BLANCO,
+      NEGRO,
+      { nombre: "Pink", hex: "#e9a4e1" }
+    ],
+    caracteristicas: [
+      "Caja de aluminio o titanio (42 mm o 46 mm) y pantalla de 2.000 nits.",
+      "Chip S10, resistencia al agua 50 m y sensores avanzados de salud.",
+      "Hasta 24 horas de batería (38 h en bajo consumo) con carga rápida."
+    ]
+  },
+  {
     id: "apple-watch-ultra-3",
     nombre: "Apple Watch Ultra 3",
     categoria: "apple-watch",
