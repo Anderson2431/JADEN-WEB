@@ -14,6 +14,7 @@
   --blanco: #ffffff;
   --texto: #dbe6ff;
   --gris: #9db0d0;
+  --rojo: #e0314b;
   --alto-navbar: 76px;
 }
 
@@ -63,6 +64,33 @@ h2 {
   font-weight: 700;
   letter-spacing: -0.01em;
   margin-bottom: 36px;
+}
+
+/* ---------- FRANJA DE PROMOCIÓN ---------- */
+.promo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 9px 16px;
+  background: linear-gradient(90deg, #8f1024, var(--rojo), #8f1024);
+  color: var(--blanco);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.promo[hidden] {
+  display: none;
+}
+
+.promo i {
+  font-size: 1rem;
+}
+
+.promo strong {
+  font-weight: 700;
 }
 
 /* ---------- NAVBAR ---------- */
@@ -550,9 +578,38 @@ h2 {
 }
 
 .producto .precio {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
   font-size: 1.7rem;
   font-weight: 700;
   margin-bottom: 4px;
+}
+
+/* Precios en oferta */
+.precio__antes {
+  color: var(--gris);
+  font-size: 1.05rem;
+  font-weight: 400;
+  text-decoration: line-through;
+  text-decoration-color: var(--rojo);
+}
+
+.precio__ahora {
+  color: var(--blanco);
+}
+
+.precio__etiqueta {
+  align-self: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .producto .detalle {
@@ -642,6 +699,21 @@ h2 {
 .visor img.sin-foto {
   object-fit: contain;
   padding: 18%;
+}
+
+/* Etiqueta de oferta sobre la foto */
+.visor__oferta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 0 14px rgba(224, 49, 75, 0.6);
 }
 
 .visor__btn {
@@ -896,6 +968,12 @@ h2 {
 }
 
 @media (max-width: 600px) {
+  .promo {
+    font-size: 0.78rem;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
   .navbar__nombre {
     font-size: 0.85rem;
     letter-spacing: 0.16em;

@@ -5,6 +5,40 @@
 const WHATSAPP = "593969453652";
 const MAX_FOTOS = 120;   // límite de seguridad al contar fotos
 
+// ---------- PROMOCIÓN DE NAVIDAD ----------
+// Para cambiar el porcentaje o la fecha, edita solo estas dos líneas.
+// Para apagar la oferta antes de tiempo, pon DESCUENTO = 0.
+const DESCUENTO = 15;                              // porcentaje
+const FECHA_FIN = new Date(2026, 11, 31, 23, 59, 59);   // mes 11 = diciembre (enero es 0)
+
+// ¿La oferta sigue activa? (compara con la fecha del dispositivo del visitante)
+function promoActiva() {
+  return DESCUENTO > 0 && new Date() <= FECHA_FIN;
+}
+
+// Precio con descuento, redondeado a centavos (20 -> 17, 25 -> 21.25)
+function precioConDescuento(precio) {
+  return Math.round(precio * (100 - DESCUENTO)) / 100;
+}
+
+// Formato: 17 -> "$17", 21.25 -> "$21.25", 25.5 -> "$25.50"
+function formatoPrecio(n) {
+  return "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+}
+
+// Franja roja de arriba
+(function mostrarFranja() {
+  if (!promoActiva()) return;
+
+  const dias = Math.ceil((FECHA_FIN - new Date()) / 86400000);
+  const quedan =
+    dias <= 1 ? "¡último día!" : `quedan ${dias} días`;
+
+  document.getElementById("promo-texto").innerHTML =
+    `<strong>${DESCUENTO}% de descuento por Navidad</strong> · hasta el 31 de diciembre · ${quedan}`;
+  document.getElementById("promo").hidden = false;
+})();
+
 // ---------- COLORES REUTILIZABLES ----------
 const BLANCO = { nombre: "Blanco", hex: "#f5f5f7" };
 const NEGRO  = { nombre: "Negro",  hex: "#1c1c1e" };
@@ -51,24 +85,6 @@ const productos = [
       "Diseño abierto ergonómico con chip H2.",
       "Disponible en versión con Cancelación Activa de Ruido.",
       "Estuche compacto USB-C con hasta 30 horas totales."
-    ]
-  },
-  {
-    id: "apple-watch-serie-11",
-    nombre: "Apple Watch Serie 11",
-    categoria: "apple-watch",
-    palabras: "reloj smartwatch",
-    precio: 40,
-    detalle: "",
-    colores: [
-      BLANCO,
-      NEGRO,
-      { nombre: "Pink", hex: "#e9a4e1" }
-    ],
-    caracteristicas: [
-      "Caja de aluminio o titanio (42 mm o 46 mm) y pantalla de 2.000 nits.",
-      "Chip S10, sensores avanzados de salud.",
-      "Hasta 24 horas de batería (38 h en bajo consumo) con carga rápida."
     ]
   },
   {
@@ -252,7 +268,22 @@ function crearTarjeta(p) {
   tarjeta.dataset.categoria = p.categoria;
   tarjeta.dataset.busqueda = textoBusqueda(p);
 
-  const textoPrecio = p.precio === null ? "Consultar precio" : `$${p.precio}`;
+  // --- Precio (con o sin oferta) ---
+  const enOferta = promoActiva() && p.precio !== null;
+  const precioFinal = enOferta ? precioConDescuento(p.precio) : p.precio;
+  const textoPrecio = p.precio === null ? "Consultar precio" : formatoPrecio(precioFinal);
+
+  const htmlPrecio = enOferta
+    ? `<p class="precio">
+         <span class="precio__antes">${formatoPrecio(p.precio)}</span>
+         <span class="precio__ahora">${textoPrecio}</span>
+         <span class="precio__etiqueta">-${DESCUENTO}%</span>
+       </p>`
+    : `<p class="precio">${textoPrecio}</p>`;
+
+  const htmlOferta = enOferta
+    ? `<span class="visor__oferta">-${DESCUENTO}% Navidad</span>`
+    : "";
 
   const listaCaract = p.caracteristicas
     .map((c) => `<li>${c}</li>`)
@@ -281,6 +312,7 @@ function crearTarjeta(p) {
     <div class="visor" data-id="${p.id}">
       <img src="img/productos/${p.id}/1.png" alt="${p.nombre}" draggable="false"
            onerror="this.onerror=null;this.src='img/logo.png';this.classList.add('sin-foto')">
+      ${htmlOferta}
       <button class="visor__btn visor__btn--prev" aria-label="Foto anterior" hidden>
         <i class="fa-solid fa-chevron-left"></i>
       </button>
@@ -290,7 +322,7 @@ function crearTarjeta(p) {
       <span class="visor__contador" hidden></span>
     </div>
     <h3>${p.nombre}</h3>
-    <p class="precio">${textoPrecio}</p>
+    ${htmlPrecio}
     ${htmlDetalle}
     ${htmlColores}
     <details class="caract" open>
@@ -300,13 +332,16 @@ function crearTarjeta(p) {
     <a class="btn btn-wa" target="_blank" rel="noopener" href="#">Pedir por WhatsApp</a>
   `;
 
-  // --- Enlace de WhatsApp (incluye el color elegido) ---
+  // --- Enlace de WhatsApp (incluye el color elegido y la oferta) ---
   const btnWa = tarjeta.querySelector(".btn-wa");
   let colorElegido = "";
 
   function actualizarWhatsapp() {
     const extra = colorElegido ? ` Color: ${colorElegido}.` : "";
-    const mensaje = `Hola JADEN, me interesa el ${p.nombre} (${textoPrecio}).${extra} ¿Está disponible?`;
+    const detallePrecio = enOferta
+      ? `${textoPrecio}, con ${DESCUENTO}% de descuento navideño, antes ${formatoPrecio(p.precio)}`
+      : textoPrecio;
+    const mensaje = `Hola JADEN, me interesa el ${p.nombre} (${detallePrecio}).${extra} ¿Está disponible?`;
     btnWa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
   }
   actualizarWhatsapp();
